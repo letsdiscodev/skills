@@ -1,12 +1,12 @@
-# example repos
+# Example repos
 
-each has a working Dockerfile and disco.json. copy the two files, adjust the port and the command.
+Each has a working Dockerfile and disco.json. Copy the two files, adjust the port and the command.
 
-- node: https://github.com/letsdiscodev/example-node-site
-- flask / python: https://github.com/letsdiscodev/example-flask-site
-- static files: https://github.com/letsdiscodev/example-static-site
-- vite (built on every push, served statically): https://github.com/letsdiscodev/example-vite
-- go: https://github.com/letsdiscodev/example-go-site
-- rust: https://github.com/letsdiscodev/example-rust-site
+- Node: https://github.com/letsdiscodev/example-node-site
+- Flask / Python: https://github.com/letsdiscodev/example-flask-site
+- Static files: https://github.com/letsdiscodev/example-static-site
+- Vite (built on every push, served statically): https://github.com/letsdiscodev/example-vite
+- Go: https://github.com/letsdiscodev/example-go-site
+- Rust: https://github.com/letsdiscodev/example-rust-site
 
-more frameworks: https://disco.cloud/docs/frameworks/
+More frameworks: https://disco.cloud/docs/frameworks/

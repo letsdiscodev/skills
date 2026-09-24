@@ -1,16 +1,16 @@
 # disco.json shapes
 
-sits at the root of the repo next to the Dockerfile. full reference: https://disco.cloud/docs/disco-json/
+Sits at the root of the repo next to the Dockerfile. Full reference: https://disco.cloud/docs/disco-json/
 
-## a backend (anything with a Dockerfile that listens on a port)
+## A backend (anything with a Dockerfile that listens on a port)
 
 ```json
 {"version": "1.0", "services": {"web": {"port": 8000}}}
 ```
 
-`web` is the reserved name: the only service that receives public http traffic. `port` is what the app listens on inside the container, bind to 0.0.0.0.
+`web` is the reserved name: the only service that receives public HTTP traffic. `port` is what the app listens on inside the container, bind to 0.0.0.0.
 
-## with a volume (sqlite, uploads)
+## With a volume (SQLite, uploads)
 
 ```json
 {
@@ -21,9 +21,9 @@ sits at the root of the repo next to the Dockerfile. full reference: https://dis
 }
 ```
 
-containers are ephemeral, anything not in a volume is gone at the next deploy.
+Containers are ephemeral, anything not in a volume is gone at the next deploy.
 
-## a worker sharing the image and the volume
+## A worker sharing the image and the volume
 
 ```json
 {
@@ -35,7 +35,7 @@ containers are ephemeral, anything not in a volume is gone at the next deploy.
 }
 ```
 
-## a cron job
+## A cron job
 
 ```json
 {
@@ -47,7 +47,7 @@ containers are ephemeral, anything not in a volume is gone at the next deploy.
 }
 ```
 
-## migrations before the new version goes live
+## Migrations before the new version goes live
 
 ```json
 {
@@ -59,25 +59,25 @@ containers are ephemeral, anything not in a volume is gone at the next deploy.
 }
 ```
 
-a failing hook aborts the deploy, the old version keeps running.
+A failing hook aborts the deploy, the old version keeps running.
 
-## a static site, no build step (files in `public/`)
+## A static site, no build step (files in `public/`)
 
 ```json
 {"version": "1.0", "services": {"web": {"type": "static", "publicPath": "public"}}}
 ```
 
-no Dockerfile needed.
+No Dockerfile needed.
 
-## a static site generator (astro, vite, next export, jekyll...)
+## A static site generator (Astro, Vite, Next export, Jekyll...)
 
 ```json
 {"version": "1.0", "services": {"web": {"type": "generator", "publicPath": "dist"}}}
 ```
 
-the Dockerfile builds the site, disco runs it, serves `publicPath` from inside the container.
+The Dockerfile builds the site, Disco runs it, serves `publicPath` from inside the container.
 
-## a prebuilt image, no Dockerfile
+## A prebuilt image, no Dockerfile
 
 ```json
 {
@@ -88,15 +88,15 @@ the Dockerfile builds the site, disco runs it, serves `publicPath` from inside t
 }
 ```
 
-## health check for zero-downtime deploys
+## Health check for zero-downtime deploys
 
 ```json
 {"version": "1.0", "services": {"web": {"port": 8080, "health": {"command": "curl -f http://localhost:8080/health || exit 1"}}}}
 ```
 
-without it disco waits for the port to accept connections.
+Without it Disco waits for the port to accept connections.
 
-## monorepo, several Dockerfiles
+## Monorepo, several Dockerfiles
 
 ```json
 {
@@ -112,7 +112,7 @@ without it disco waits for the port to accept connections.
 }
 ```
 
-## a raw tcp/udp port (game server, websocket)
+## A raw TCP/UDP port (game server, websocket)
 
 ```json
 {
@@ -124,16 +124,16 @@ without it disco waits for the port to accept connections.
 }
 ```
 
-## service fields
+## Service fields
 
 | field | meaning |
 | --- | --- |
 | `type` | `container` (default), `static`, `generator`, `cron`, `command` |
-| `port` | port the container listens on, required for `web` |
-| `image` | a registry image, or a key of `images`; omitted = build the root Dockerfile |
-| `command` | overrides the image's CMD |
+| `port` | Port the container listens on, required for `web` |
+| `image` | A registry image, or a key of `images`; omitted = build the root Dockerfile |
+| `command` | Overrides the image's CMD |
 | `volumes` | `[{name, destinationPath}]`, same name = same data across services |
-| `schedule` | cron expression, `type: cron` only |
+| `schedule` | Cron expression, `type: cron` only |
 | `health` | `{command}` |
-| `publicPath` | folder to serve, `static` and `generator` only |
+| `publicPath` | Folder to serve, `static` and `generator` only |
 | `publishedPorts` | `[{publishedAs, fromContainerPort, protocol}]` |
