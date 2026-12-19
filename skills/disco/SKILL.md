@@ -5,7 +5,7 @@ description: Deploy and operate web apps on a server running Disco (self-hosted 
 
 # Disco
 
-Disco turns an Ubuntu 24.04 server you control into a private PaaS: zero-downtime deploys from git push or from a directory, HTTPS via Caddy, env vars, logs, volumes, cron jobs, a web dashboard and a CLI. App traffic goes straight to the server, Disco's own servers only host the dashboard.
+Disco turns an Ubuntu 24.04 LTS or 26.04 LTS server you control into a private PaaS: zero-downtime deploys from git push or from a directory, HTTPS via Caddy, env vars, logs, volumes, cron jobs, a web dashboard and a CLI. App traffic goes straight to the server, Disco's own servers only host the dashboard.
 
 Everything below is the `disco` CLI. For the flags of any command, run `disco <command> --help`. The full reference: https://disco.cloud/docs/cli/reference/
 
@@ -55,7 +55,7 @@ disco postgres:create --project NAME      # a Postgres database for the project,
 
 ## Setting up a server (only if there is none yet)
 
-Two ways. The dashboard way: SSH into a fresh Ubuntu 24.04 server, run `curl -fsSL https://disco.cloud/install.sh | sh`, open the printed URL, log in with GitHub, then "Setup CLI Access" in the sidebar gives the `disco invite:accept URL` command to run on the dev machine. The CLI way: install the CLI on the dev machine with `curl https://cli-assets.letsdisco.dev/install.sh | sh`, then `disco init root@disco.example.com`, where `disco.example.com` is an A record for the server (not an IP, not a name you want for a project).
+Two ways. The dashboard way: SSH into a fresh Ubuntu 24.04 LTS or 26.04 LTS server, run `curl -fsSL https://disco.cloud/install.sh | sh`, open the printed URL, log in with GitHub, then "Setup CLI Access" in the sidebar gives the `disco invite:accept URL` command to run on the dev machine. The CLI way: install the CLI on the dev machine with `curl https://cli-assets.letsdisco.dev/install.sh | sh`, then `disco init root@disco.example.com`, where `disco.example.com` is an A record for the server (not an IP, not a name you want for a project).
 
 GitHub app, once per server, only for git push deploys: `disco github:apps:add` opens a browser to create a self-hosted GitHub app and pick the repos it may deploy. `disco github:repos:list` shows what is authorized.
 
